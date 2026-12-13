@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shreya VS - Personal portfolio">
+<title>Shreya VS | Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--navy:#071426;--blue:#8bb8f0;--light:#142b49;--text:#c0cde0;--card:#10233d;--border:#263f60}
+body{font-family:Arial,sans-serif;background:#08172b;color:#edf3fc;line-height:1.7}
+.container{width:88%;max-width:1150px;margin:auto}
+section{padding:85px 0;scroll-margin-top:80px}
+.section-title{text-align:center;color:#f4f7ff;font-size:32px;margin-bottom:12px}
+.section-subtitle{text-align:center;color:#aebed4;margin-bottom:45px}
+header{background:#071426;box-shadow:0 2px 18px #0005;position:sticky;top:0;z-index:100;border-bottom:1px solid #1b3452}
+.navbar{min-height:72px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{color:#f4f7ff;font-size:18px;font-weight:600;text-decoration:none}
+.nav-links{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:#c0cde0;font-size:14px;font-weight:bold}
+.nav-links a:hover{color:#8bb8f0}
+#home{min-height:590px;display:flex;align-items:center;background:linear-gradient(120deg,#071426,#102947)}
+.hero{display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;gap:75px}
+.hero-label{color:#8bb8f0;font-weight:bold;letter-spacing:3px;font-size:13px}
+.hero h1{font-size:clamp(38px,5vw,58px);color:#f4f7ff;margin:12px 0}
+.hero h2{font-size:22px;color:#9fc4f2;margin-bottom:18px}
+.hero p{color:#c0cde0;max-width:570px;margin-bottom:28px}
+.hero-image{display:flex;justify-content:center;align-items:center}
+.hero-intro{max-width:650px}
+.hero-intro h1{font-size:clamp(36px,4vw,52px);color:#f4f7ff;margin:14px 0 22px}
+.hero-intro p{color:#d1dced;font-size:19px;line-height:1.9;max-width:650px}
+.hero-image img{width:330px;height:390px;object-fit:cover;object-position:center;border-radius:25px;border:6px solid #203b5d;box-shadow:0 14px 40px #0008}
+.button{display:inline-block;background:#8bb8f0;color:#071426;text-decoration:none;padding:12px 24px;border-radius:7px;margin:5px 8px 5px 0;font-weight:bold;font-size:14px;transition:.3s}
+.button:hover{background:#b4d3f7;transform:translateY(-3px)}
+.button-outline{background:transparent;color:#dceaff;border:1px solid #8bb8f0}
+.about-box{background:#10233d;padding:35px;border:1px solid #263f60;border-radius:14px;box-shadow:0 8px 28px #0003}
+.about-box p{color:#c0cde0;margin-bottom:18px}
+.education{background:#142b49;border-left:4px solid #8bb8f0;padding:20px;border-radius:8px;margin-top:20px}
+.education h3{color:#eaf2ff}
+#skills,#experience{background:#0b1d33}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.skill-card{background:#10233d;padding:25px;border:1px solid #263f60;border-radius:12px;box-shadow:0 6px 22px #0003}
+.skill-card h3{color:#edf3fc;margin-bottom:17px}
+.skill-list{display:flex;flex-wrap:wrap;gap:10px}
+.skill-badge{background:#1b385b;color:#dceaff;padding:7px 13px;border:1px solid #2b4b70;border-radius:5px;font-size:13px;font-weight:bold}
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.project-card{background:#10233d;padding:28px;border-radius:13px;border:1px solid #263f60;box-shadow:0 6px 22px #0003;transition:.3s}
+.project-card:hover{transform:translateY(-6px);border-color:#648dbb;box-shadow:0 12px 30px #0005}
+.project-category{color:#8bb8f0;font-weight:bold;font-size:11px;letter-spacing:2px;margin-bottom:12px}
+.project-card h3{color:#f1f6ff;font-size:20px;margin-bottom:12px}
+.project-description{color:#c0cde0;font-size:14px;margin-bottom:18px}
+.project-tech{color:#9fc4f2;font-size:12px;font-weight:bold;margin-bottom:18px}
+.project-link{color:#a9cdf8;font-weight:bold;text-decoration:none}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.info-card{background:#10233d;padding:25px;border:1px solid #263f60;border-radius:12px;margin-bottom:18px}
+.info-card h3{color:#edf3fc;margin-bottom:10px}
+.info-card p,.info-card li{color:#c0cde0;font-size:14px}
+.info-card ul{padding-left:20px}
+.contact-box{background:linear-gradient(120deg,#102947,#17385d);border:1px solid #2b4b70;color:#fff;text-align:center;padding:50px 25px;border-radius:15px}
+.contact-box h2{font-size:30px;margin-bottom:15px}
+.contact-box p{color:#d0def0;margin-bottom:25px}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:15px}
+.contact-links a{color:#eaf2ff;text-decoration:none;border:1px solid #7899bf;padding:10px 17px;border-radius:6px;font-size:14px}
+.contact-links a:hover{background:#24466c}
+footer{text-align:center;background:#050e1b;color:#aebed4;padding:22px;font-size:13px}
+@media(max-width:800px){
+.navbar{flex-direction:column;padding:15px 0;gap:12px}
+.nav-links{justify-content:center;gap:12px}
+.nav-links a{font-size:12px}
+.hero{grid-template-columns:1fr;text-align:center;gap:35px}
+.hero-intro{margin:auto}
+.hero-intro p{margin-left:auto;margin-right:auto;font-size:16px}
+.hero-image img{width:230px;height:270px}
+.skills-grid,.projects-grid,.info-grid{grid-template-columns:1fr}
+section{padding:60px 0}
+}
+.social-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.social-links a{display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;border:1px solid #8bb8f0;border-radius:7px;color:#dceaff;text-decoration:none;font-size:14px;font-weight:bold;transition:.2s}
+.social-links a:hover,.social-links a:focus-visible{background:#8bb8f0;color:#071426}
+@media(max-width:800px){.social-links{justify-content:center}}
+
+/* Compact skills and separate project galleries */
+#skills{padding:34px 0 38px}
+#skills .section-title{font-size:28px;margin-bottom:4px}
+#skills .section-subtitle{margin-bottom:18px;font-size:14px}
+.skills-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.skill-card{padding:13px 15px;border-radius:9px}
+.skill-card h3{font-size:15px;margin-bottom:8px}
+.skill-list{gap:5px}
+.skill-badge{padding:3px 8px;font-size:12px}
+.project-group{margin:0 0 48px}
+.group-title{font-size:24px;color:#9fc4f2;border-bottom:1px solid #263f60;padding-bottom:12px;margin-bottom:20px}
+.media-placeholder{min-height:160px;display:grid;place-items:center;border:1px dashed #52749b;border-radius:9px;background:#0b1d33;color:#aebed4;font-size:14px;text-align:center;padding:12px}
+.media-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.media-gallery img:only-child{grid-column:1/-1}
+.media-gallery img{width:100%;height:180px;object-fit:contain;background:#071426;border-radius:8px;display:block}
+.media-docs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.media-link{display:inline-block;border:1px solid #7899bf;border-radius:6px;padding:7px 12px;color:#dceaff;text-decoration:none;font-size:13px;overflow-wrap:anywhere}
+.media-link:hover{background:#24466c}
+@media(max-width:800px){.skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.skills-grid,.media-gallery{grid-template-columns:1fr}}
+
+/* Compact expertise list within About Me */
+#home{padding:40px 0;min-height:calc(100vh - 72px)}
+.hero{gap:55px}
+.hero-intro h1{font-size:clamp(30px,3.5vw,44px);margin:0 0 12px}
+.hero-intro p{font-size:16px;line-height:1.65;margin-bottom:14px}
+.project-group{padding:24px 0;scroll-margin-top:90px}
+.expertise{margin-top:20px}
+.expertise h2{color:#46c6de;font-size:17px;letter-spacing:1px;margin-bottom:10px}
+.expertise ul{list-style:none;display:grid;gap:8px}
+.expertise li{display:flex;align-items:flex-start;gap:12px;text-align:left}
+.expertise-icon{color:#46c6de;font-size:21px;width:24px;flex-shrink:0;line-height:1.3}
+.expertise strong{font-size:15px;font-weight:500;color:#e0e8f4}
+.expertise small{display:block;font-size:12px;color:#aebed4;line-height:1.45}
+@media(max-width:800px){#home{padding:35px 0;min-height:auto}.hero{gap:25px}.expertise{max-width:550px;margin:20px auto 0}.expertise h2{text-align:left}}
+.pending{opacity:.65;border-style:dashed}.links-heading{font-size:14px;color:#9fc4f2;margin-top:12px}.photo-placeholder{width:min(330px,100%);min-height:270px;display:grid;place-content:center;text-align:center;border:2px dashed #52749b;border-radius:25px;color:#aebed4}
+#experience{min-height:calc(100vh - 72px)}
+@media(max-width:800px){#experience{min-height:auto}}
+.internship-date{color:#8bb8f0!important;font-weight:bold;margin-bottom:16px}.internship-entry li{margin-bottom:12px}.internship-live{margin-top:16px}.internship-entry h3{font-size:22px}#experience .info-grid{grid-template-columns:1fr}
+.certificate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:16px}.certificate-card{border:1px solid #35577f;border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.certificate-card h4{color:#e4efff;font-size:16px}.certificate-card p{font-size:14px;flex:1}.certificate-missing{font-size:13px;color:#8bb8f0}
+</style>
+</head>
+<body>
+<header><div class="container navbar">
+<a class="logo" href="#home">Shreya VS</a>
+<ul class="nav-links">
+<li><a href="#home">About Me</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#ai-ml">AI / ML &amp; Computer Vision</a></li>
+<li><a href="#embedded">Embedded Systems</a></li>
+<li><a href="#other-projects">Other Projects</a></li>
+</ul></div></header>
+
+<section id="home"><div class="container hero">
+<div class="hero-image"><img src="IMAGES/MY%20PHOTO.jpg" alt="Profile photograph of Shreya VS"></div>
+<div class="hero-intro">
+<h1>About Me</h1>
+<p>I&#x27;m Shreya, an Electronics and Communication Engineering graduate from KLE Technological University. I enjoy building things that connect hardware with software, from microcontroller projects and PCB-based circuits to computer vision systems. I learn best by building, testing and improving, and I&#x27;m looking to grow in embedded systems and real-time applications.</p>
+<div class="social-links">
+<a href="https://github.com/shreyavs1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/shreya--vs" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+<a href="https://mail.google.com/mail/u/0/?view=cm&amp;fs=1&amp;to=shreya.vikramsavanur@gmail.com&amp;tf=1" target="_blank" rel="noopener noreferrer">Gmail ✉</a>
+</div>
+<div class="expertise"><h2>Technical Skills</h2><ul><li><span class="expertise-icon" aria-hidden="true">⌨</span><div><strong>Programming Languages</strong><small>Python · Java · C</small></div></li><li><span class="expertise-icon" aria-hidden="true">◈</span><div><strong>AI &amp; Machine Learning</strong><small>Machine Learning · Deep Learning · CNN · VGG16 · YOLOv8</small></div></li><li><span class="expertise-icon" aria-hidden="true">◎</span><div><strong>Computer Vision</strong><small>OpenCV · Image Processing · Object Detection · Image Segmentation</small></div></li><li><span class="expertise-icon" aria-hidden="true">⚙</span><div><strong>Tools &amp; Platforms</strong><small>Git · GitHub · Google Cloud · Roboflow · VS Code</small></div></li><li><span class="expertise-icon" aria-hidden="true">▣</span><div><strong>Other Areas</strong><small>Embedded Systems · IoT · CMOS Design · Verilog</small></div></li></ul></div>
+</div>
+</div></section>
+
+<section id="experience"><div class="container">
+<h2 class="section-title">Experience &amp; Achievements</h2>
+<p class="section-subtitle">My learning journey and accomplishments</p>
+<div class="info-grid"><div>
+<div class="info-card"><h3>Internships &amp; Experience</h3><article class="internship-entry"><h3>AI–ML Intern — KVB Green Energies</h3>
+    <p class="internship-date">Jan 2026 – May 2026</p>
+    <p></p><ul><li>Designed and deployed an end-to-end ML pipeline (data prep, training, evaluation, deployment) for a non-destructive quality grading system, taking it from prototype to a working Streamlit-based application.</li><li>Trained and optimized deep learning models to classify product quality from visual features, focusing on model reliability and cost-effective inference.</li><li>Built a real-time, user-facing interface for model inference and result visualization — the same backend-service pattern used to serve AI/LLM models in production.</li></ul><a class="button internship-live" href="https://mango-dashboard.onrender.com/" target="_blank" rel="noopener noreferrer">View Live Application ↗</a></article></div>
+<div class="info-card"><h3>Certifications</h3><div class="certificate-grid"><article class="certificate-card"><h4>Python 101 for Data Science</h4><p>IBM / Cognitive Class · 20 July 2024</p><a class="button" href="CERTIFICATES/Python.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a></article><article class="certificate-card"><h4>The Complete SQL Bootcamp: Go from Zero to Hero</h4><p>Udemy · 8 December 2025</p><a class="button" href="CERTIFICATES/Sql.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a></article><article class="certificate-card"><h4>Introduction to IoT and Digital Transformation</h4><p>Cisco Networking Academy · 12 July 2026</p><a class="button" href="CERTIFICATES/CISCO-IOT.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a></article><article class="certificate-card"><h4>Cyber Security and Privacy — Elite</h4><p>NPTEL / IIT Madras · July–October 2025</p><a class="button" href="CERTIFICATES/Cyber%20Security%20and%20Privacy.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a></article><article class="certificate-card"><h4>Free Risk and Project Management Course With Certificate</h4><p>Simplilearn SkillUp · 14 September 2026</p><a class="button" href="CERTIFICATES/Free%20Risk%20and%20Project%20management.pdf" target="_blank" rel="noopener noreferrer">View Certificate ↗</a></article></div></div>
+</div><div class="info-card"><h3>Conference Presentations</h3>
+<ul><li>Presented “Real-Time Pothole Detection and Mitigation System with GPS Mapping and Cloud Integration” at IEEE ICEI 2025, IIT Dharwad (Nov 2025).</li></ul></div></div></div></section>
+
+<section id="projects"><div class="container">
+<h2 class="section-title">My Projects</h2>
+<p class="section-subtitle">Projects across AI, ML, Computer Vision and Engineering</p>
+<section id="ai-ml" class="project-group"><h3 class="group-title">AI &amp; Machine Learning / Computer Vision</h3><div class="projects-grid">
+        <article class="project-card">
+          <p class="project-category">COMPUTER VISION</p>
+          <h3>Pothole Detection and Driver Alert System</h3>
+          <p class="project-description">Developed a pothole detection system using YOLOv8 with cloud-based storage and location-based mapping to support road safety and driver alerts.</p>
+          <p class="project-tech">Python | YOLOv8 | Firebase | Leaflet</p>
+          <div class="media-gallery"><img loading="lazy" src="PROJECTS/pothole/image.jpg" alt="image"></div>
+          <div class="media-docs"><a class="media-link" href="https://github.com/shreyavs1/Pothole-detection" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </article>
+        <article class="project-card">
+          <p class="project-category">AUTONOMOUS SYSTEMS</p>
+          <h3>Smart Intersection with Infrastructure-Based Cooperative Perception</h3>
+          <p class="project-description">Explored cooperative perception techniques for improving vehicle awareness and intersection safety.</p>
+          <p class="project-tech">Computer Vision | ADAS | Deep Learning</p>
+          <div class="media-gallery"><img loading="lazy" src="PROJECTS/adas/photo_2026-12-13_16-05-04.jpg" alt="photo_2026-12-13_16-05-04"></div>
+          <div class="media-docs"><a class="media-link" href="https://github.com/shreyavs1/Smart-Intersection-with-Infrastructure-Based-Cooperative-Perception" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </article>
+        <article class="project-card">
+          <p class="project-category">AI / MACHINE LEARNING</p>
+          <h3>Soil Type Classification Using CNN, VGG16 &amp; Ensemble</h3>
+          <p class="project-description">Developed a deep learning model to classify soil types using CNN and VGG16 architectures, with an ensemble approach to improve classification.</p>
+          <p class="project-tech">Python | CNN | VGG16 | Deep Learning</p>
+          <div class="media-gallery"><img loading="lazy" src="PROJECTS/soil/photo_2026-12-13_15-54-46.jpg" alt="photo_2026-12-13_15-54-46"></div>
+          <div class="media-docs"><a class="media-link" href="https://github.com/shreyavs1/Soil-Type-Classification-Using-CNN-VGG16-Ensemble" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </article></div></section><section id="embedded" class="project-group"><h3 class="group-title">Embedded Systems &amp; Electronics</h3><div class="projects-grid">
+        <article class="project-card">
+          <p class="project-category">Semester 2</p>
+          <h3>Marble Sorting Machine</h3>
+          <p class="project-description">Colour sensors identify red, yellow and white marbles. A DC motor drives the conveyor belt, servo motors sort the marbles, and LEDs provide indications.</p>
+          <p class="project-tech">Arduino | Colour sensors | DC motor | Servo motors | LEDs</p>
+          <div class="media-gallery"><img loading="lazy" src="PROJECTS/marble_sorting/photo_2026-12-13_15-47-33.jpg" alt="photo_2026-12-13_15-47-33"></div>
+          <div class="media-docs"><a class="media-link" href="https://github.com/shreyavs1/MARBEL-SORTING-MACHINE" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </article>
+        <article class="project-card">
+          <p class="project-category">Semester 3</p>
+          <h3>Automatic Cold Drink Bottle Filling System</h3>
+          <p class="project-description">Digital logic-based automation of 500 ml bottle filling using counters, timers and seven-segment displays, with a stated throughput of 60 litres per hour.</p>
+          <p class="project-tech">555 timer | 7490 counter | 7447 decoder | Seven-segment display</p>
+          <div class="media-gallery"><img loading="lazy" src="PROJECTS/bottle_filling/photo_2026-12-13_15-49-08.jpg" alt="photo_2026-12-13_15-49-08"></div>
+          <div class="media-docs"><a class="media-link" href="https://github.com/shreyavs1/Automatic-Cold-Drink-Bottle-Filling-System" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </article>
+        <article class="project-card">
+          <p class="project-category">Semester 3</p>
+          <h3>Keypad Interfacing Using AT89S52</h3>
+          <p class="project-description">4×4 keypad interfacing with the AT89S52 (8051), including hardware implementation, circuit design, simulation and PCB development.</p>
+          <p class="project-tech">AT89S52 | Embedded C | Keypad | PCB</p>
+          <div class="media-gallery"><img loading="lazy" src="PROJECTS/keypad/photo_2026-12-13_15-50-18.jpg" alt="photo_2026-12-13_15-50-18"></div>
+          <div class="media-docs"><a class="media-link" href="https://github.com/shreyavs1/Keypad-Interfacing-Using-AT89S52" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </article>
+        <article class="project-card">
+          <p class="project-category">Semester 4</p>
+          <h3>Smart Visitor Counter Using Piezoelectric Energy Harvesting</h3>
+          <p class="project-description">Visitor counting using piezoelectric energy from footsteps, analog signal conditioning and digital display techniques.</p>
+          <p class="project-tech">Piezoelectric sensors | Seven-segment display</p>
+          <div class="media-gallery"><img loading="lazy" src="PROJECTS/visitor_counter/photo_2026-12-13_15-52-01.jpg" alt="photo_2026-12-13_15-52-01"></div>
+          <div class="media-docs"><a class="media-link" href="https://github.com/shreyavs1/Piezoelectric-Visitor-Counter-System" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </article>
+        <article class="project-card">
+          <p class="project-category">DIGITAL SIGNAL PROCESSING</p>
+          <h3>ECG Stress Detection Using DSP</h3>
+          <p class="project-description">MATLAB-based ECG stress detection using DFT, FFT, STFT, Butterworth filtering, HRV analysis and LF/HF ratio classification.</p>
+          <p class="project-tech">MATLAB | DSP | ECG | HRV</p>
+          <div class="media-gallery"><img loading="lazy" src="PROJECTS/ecg/photo_2026-12-13_16-04-39.jpg" alt="photo_2026-12-13_16-04-39"></div>
+          <div class="media-docs"><a class="media-link" href="https://github.com/shreyavs1/ECG-Stress-Detection-Using-DSP" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </article></div></section><section id="other-projects" class="project-group"><h3 class="group-title">Other Projects</h3><div class="projects-grid">
+        <article class="project-card">
+          <p class="project-category">SOCIAL INNOVATION</p>
+          <h3>Peak Hour Rush – Design Thinking for Social Innovation</h3>
+          <p class="project-description">Proposed additional ticket counters and tap-out systems to address peak-hour BRTS congestion.</p>
+          <p class="project-tech">Design Thinking | Public Transport</p>
+          <div class="media-gallery"><img loading="lazy" src="PROJECTS/peak_hour/image_2026-12-13_15-46-11.png" alt="image_2026-12-13_15-46-11"></div>
+          <div class="media-docs"><a class="media-link" href="https://github.com/shreyavs1/Peak-Hour-Rush-DTSI" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        </article></div></section></div></section>
+
+<footer><p>© 2026 Shreya VS | Personal Portfolio</p><p>Designed and developed using Python.</p></footer>
+</body></html>
